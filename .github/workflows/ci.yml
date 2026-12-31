@@ -42,7 +42,7 @@ jobs:
 
       - name: smoke test docker image
         run: |
-          docker run -d --name hellodevops4-test -p 8081:8081 hellodevops4:ci
+          docker run -d --name hellodevops4-test -p 8081:8080 hellodevops4:ci
           for i in $(seq 1 30); do
             if curl -fs http://localhost:8081/health; then
               echo "Health check passed"
